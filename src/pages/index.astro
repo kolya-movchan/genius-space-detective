@@ -6,6 +6,1122 @@ import { getSEOProps, defaultLocale } from "../config/seo";
 const seoProps = getSEOProps("home");
 ---
 
-<Layout {...seoProps} lang={defaultLocale}>
-  <Home lang={defaultLocale} />
-</Layout>
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Детектив AI | Genius Space</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style is:global>
+      :root {
+        --gs-orange: #e8420a;
+        --gs-orange-light: #ff6b35;
+        --gs-navy: #1a1f3a;
+        --gs-navy-light: #2d3561;
+        --gs-white: #ffffff;
+        --gs-gray-light: #f5f5f7;
+        --gs-gray: #e0e0e0;
+        --gs-green: #22c55e;
+        --gs-red: #ef4444;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Manrope", sans-serif;
+        background: var(--gs-white);
+        color: var(--gs-navy);
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      /* Header */
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+        border-bottom: 2px solid var(--gs-gray-light);
+        margin-bottom: 30px;
+      }
+
+      .logo {
+        font-family: "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: 1.5rem;
+        color: var(--gs-navy);
+      }
+
+      .logo span {
+        color: var(--gs-orange);
+      }
+
+      .score-board {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .score-item {
+        text-align: center;
+      }
+
+      .score-label {
+        font-size: 0.75rem;
+        color: var(--gs-navy-light);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .score-value {
+        font-family: "Nunito", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--gs-orange);
+      }
+
+      /* Start Screen */
+      .screen {
+        display: none;
+      }
+
+      .screen.active {
+        display: block;
+      }
+
+      .start-screen {
+        text-align: center;
+        padding: 60px 20px;
+      }
+
+      .start-screen h1 {
+        font-family: "Nunito", sans-serif;
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--gs-navy);
+        margin-bottom: 10px;
+      }
+
+      .start-screen h1 span {
+        color: var(--gs-orange);
+      }
+
+      .start-screen .subtitle {
+        font-size: 1.2rem;
+        color: var(--gs-navy-light);
+        margin-bottom: 40px;
+      }
+
+      .start-screen .description {
+        max-width: 600px;
+        margin: 0 auto 40px;
+        line-height: 1.7;
+        color: var(--gs-navy);
+      }
+
+      .rules-box {
+        background: var(--gs-gray-light);
+        border-radius: 16px;
+        padding: 30px;
+        max-width: 500px;
+        margin: 0 auto 40px;
+        text-align: left;
+      }
+
+      .rules-box h3 {
+        font-family: "Nunito", sans-serif;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: var(--gs-navy);
+      }
+
+      .rules-box ul {
+        list-style: none;
+      }
+
+      .rules-box li {
+        padding: 8px 0;
+        padding-left: 30px;
+        position: relative;
+      }
+
+      .rules-box li::before {
+        content: "🔍";
+        position: absolute;
+        left: 0;
+      }
+
+      /* Buttons */
+      .btn {
+        font-family: "Nunito", sans-serif;
+        font-weight: 700;
+        font-size: 1.1rem;
+        padding: 16px 40px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary {
+        background: var(--gs-orange);
+        color: var(--gs-white);
+      }
+
+      .btn-primary:hover {
+        background: var(--gs-orange-light);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(232, 66, 10, 0.3);
+      }
+
+      .btn-secondary {
+        background: var(--gs-navy);
+        color: var(--gs-white);
+      }
+
+      .btn-secondary:hover {
+        background: var(--gs-navy-light);
+      }
+
+      /* Game Screen */
+      .game-screen {
+        padding: 20px 0;
+      }
+
+      .round-header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .round-badge {
+        display: inline-block;
+        background: var(--gs-orange);
+        color: var(--gs-white);
+        font-family: "Nunito", sans-serif;
+        font-weight: 700;
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+      }
+
+      .question-text {
+        font-family: "Nunito", sans-serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--gs-navy);
+        line-height: 1.4;
+      }
+
+      .context-box {
+        background: var(--gs-gray-light);
+        border-left: 4px solid var(--gs-orange);
+        padding: 20px;
+        border-radius: 0 12px 12px 0;
+        margin-bottom: 30px;
+      }
+
+      .context-label {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--gs-orange);
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .context-text {
+        color: var(--gs-navy);
+        line-height: 1.6;
+      }
+
+      /* Answer Options */
+      .answers-grid {
+        display: grid;
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+
+      .answer-card {
+        background: var(--gs-white);
+        border: 2px solid var(--gs-gray);
+        border-radius: 16px;
+        padding: 20px 25px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .answer-card:hover {
+        border-color: var(--gs-orange);
+        transform: translateX(5px);
+      }
+
+      .answer-card.selected {
+        border-color: var(--gs-orange);
+        background: rgba(232, 66, 10, 0.05);
+      }
+
+      .answer-card.correct {
+        border-color: var(--gs-green);
+        background: rgba(34, 197, 94, 0.1);
+      }
+
+      .answer-card.wrong {
+        border-color: var(--gs-red);
+        background: rgba(239, 68, 68, 0.1);
+      }
+
+      .answer-card.revealed-correct {
+        border-color: var(--gs-green);
+        background: rgba(34, 197, 94, 0.15);
+      }
+
+      .answer-letter {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        background: var(--gs-navy);
+        color: var(--gs-white);
+        font-family: "Nunito", sans-serif;
+        font-weight: 700;
+        border-radius: 8px;
+        margin-right: 15px;
+        flex-shrink: 0;
+      }
+
+      .answer-card.selected .answer-letter {
+        background: var(--gs-orange);
+      }
+
+      .answer-card.correct .answer-letter {
+        background: var(--gs-green);
+      }
+
+      .answer-card.wrong .answer-letter {
+        background: var(--gs-red);
+      }
+
+      .answer-content {
+        display: flex;
+        align-items: flex-start;
+      }
+
+      .answer-text {
+        line-height: 1.6;
+        flex: 1;
+      }
+
+      .answer-icon {
+        font-size: 1.5rem;
+        margin-left: 15px;
+        display: none;
+      }
+
+      .answer-card.correct .answer-icon,
+      .answer-card.wrong .answer-icon,
+      .answer-card.revealed-correct .answer-icon {
+        display: block;
+      }
+
+      /* Timer */
+      .timer-bar {
+        height: 6px;
+        background: var(--gs-gray);
+        border-radius: 3px;
+        margin-bottom: 20px;
+        overflow: hidden;
+      }
+
+      .timer-progress {
+        height: 100%;
+        background: var(--gs-orange);
+        border-radius: 3px;
+        transition: width 0.1s linear;
+      }
+
+      .timer-progress.warning {
+        background: var(--gs-red);
+      }
+
+      /* Explanation Box */
+      .explanation-box {
+        background: var(--gs-navy);
+        color: var(--gs-white);
+        border-radius: 16px;
+        padding: 25px;
+        margin-top: 20px;
+        display: none;
+      }
+
+      .explanation-box.show {
+        display: block;
+        animation: slideUp 0.4s ease;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .explanation-title {
+        font-family: "Nunito", sans-serif;
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .explanation-text {
+        line-height: 1.7;
+        opacity: 0.9;
+      }
+
+      .red-flags {
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .red-flags-title {
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: var(--gs-orange-light);
+      }
+
+      .red-flag-item {
+        padding: 5px 0;
+        padding-left: 25px;
+        position: relative;
+      }
+
+      .red-flag-item::before {
+        content: "🚩";
+        position: absolute;
+        left: 0;
+      }
+
+      /* Action Buttons */
+      .action-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 30px;
+      }
+
+      /* Results Screen */
+      .results-screen {
+        text-align: center;
+        padding: 60px 20px;
+      }
+
+      .results-icon {
+        font-size: 4rem;
+        margin-bottom: 20px;
+      }
+
+      .results-title {
+        font-family: "Nunito", sans-serif;
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--gs-navy);
+        margin-bottom: 10px;
+      }
+
+      .results-score {
+        font-size: 3rem;
+        font-weight: 800;
+        color: var(--gs-orange);
+        font-family: "Nunito", sans-serif;
+        margin: 20px 0;
+      }
+
+      .results-message {
+        font-size: 1.1rem;
+        color: var(--gs-navy-light);
+        margin-bottom: 30px;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        max-width: 500px;
+        margin: 30px auto;
+      }
+
+      .stat-card {
+        background: var(--gs-gray-light);
+        border-radius: 12px;
+        padding: 20px;
+      }
+
+      .stat-value {
+        font-family: "Nunito", sans-serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--gs-navy);
+      }
+
+      .stat-label {
+        font-size: 0.85rem;
+        color: var(--gs-navy-light);
+      }
+
+      /* Takeaways */
+      .takeaways-box {
+        background: var(--gs-navy);
+        color: var(--gs-white);
+        border-radius: 16px;
+        padding: 30px;
+        max-width: 600px;
+        margin: 30px auto;
+        text-align: left;
+      }
+
+      .takeaways-box h3 {
+        font-family: "Nunito", sans-serif;
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-align: center;
+      }
+
+      .takeaway-item {
+        padding: 10px 0;
+        padding-left: 35px;
+        position: relative;
+        line-height: 1.6;
+      }
+
+      .takeaway-item::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: var(--gs-orange);
+        font-weight: 700;
+        font-size: 1.2rem;
+      }
+
+      /* Progress dots */
+      .progress-dots {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 30px;
+      }
+
+      .progress-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--gs-gray);
+        transition: all 0.3s ease;
+      }
+
+      .progress-dot.active {
+        background: var(--gs-orange);
+        transform: scale(1.2);
+      }
+
+      .progress-dot.completed {
+        background: var(--gs-green);
+      }
+
+      .progress-dot.wrong {
+        background: var(--gs-red);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .start-screen h1 {
+          font-size: 1.8rem;
+        }
+
+        .question-text {
+          font-size: 1.2rem;
+        }
+
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .action-buttons {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <div class="logo">Genius <span>Space</span></div>
+        <div class="score-board" id="scoreBoard" style="display: none;">
+          <div class="score-item">
+            <div class="score-label">Раунд</div>
+            <div class="score-value" id="currentRound">1/8</div>
+          </div>
+          <div class="score-item">
+            <div class="score-label">Бали</div>
+            <div class="score-value" id="currentScore">0</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Start Screen -->
+      <div class="screen active" id="startScreen">
+        <div class="start-screen">
+          <h1>🔍 Детектив <span>AI</span></h1>
+          <p class="subtitle">Знайди галюцинацію штучного інтелекту</p>
+
+          <p class="description">
+            AI-системи іноді "галюцинують" - впевнено видають неправдиву
+            інформацію за факти. Ваше завдання - навчитися розпізнавати ці
+            помилки, щоб ефективно працювати з AI у бізнесі.
+          </p>
+
+          <div class="rules-box">
+            <h3>Як грати:</h3>
+            <ul>
+              <li>Ви побачите питання та кілька відповідей від AI</li>
+              <li>Лише ОДНА відповідь правдива - решта галюцинації</li>
+              <li>Оберіть правильну відповідь</li>
+              <li>Після кожного раунду - розбір помилок AI</li>
+            </ul>
+          </div>
+
+          <button class="btn btn-primary" onclick="startGame()">
+            Почати гру 🚀
+          </button>
+        </div>
+      </div>
+
+      <!-- Game Screen -->
+      <div class="screen" id="gameScreen">
+        <div class="game-screen">
+          <div class="progress-dots" id="progressDots"></div>
+
+          <div class="round-header">
+            <div class="round-badge" id="roundBadge">Раунд 1 з 8</div>
+            <h2 class="question-text" id="questionText"></h2>
+          </div>
+
+          <div class="context-box" id="contextBox">
+            <div class="context-label">📋 Контекст запиту</div>
+            <div class="context-text" id="contextText"></div>
+          </div>
+
+          <div class="answers-grid" id="answersGrid"></div>
+
+          <div class="explanation-box" id="explanationBox">
+            <div class="explanation-title">
+              <span id="explanationIcon">💡</span>
+              <span id="explanationTitle">Пояснення</span>
+            </div>
+            <div class="explanation-text" id="explanationText"></div>
+            <div class="red-flags" id="redFlags">
+              <div class="red-flags-title">Червоні прапорці галюцинацій:</div>
+              <div id="redFlagsList"></div>
+            </div>
+          </div>
+
+          <div class="action-buttons" id="actionButtons" style="display: none;">
+            <button class="btn btn-primary" onclick="nextRound()">
+              Наступний раунд →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Screen -->
+      <div class="screen" id="resultsScreen">
+        <div class="results-screen">
+          <div class="results-icon" id="resultsIcon">🏆</div>
+          <h2 class="results-title">Гру завершено!</h2>
+          <div class="results-score" id="finalScore">0/8</div>
+          <p class="results-message" id="resultsMessage"></p>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value" id="statCorrect">0</div>
+              <div class="stat-label">Правильних</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statWrong">0</div>
+              <div class="stat-label">Помилок</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statAccuracy">0%</div>
+              <div class="stat-label">Точність</div>
+            </div>
+          </div>
+
+          <div class="takeaways-box">
+            <h3>🎯 Ключові висновки</h3>
+            <div class="takeaway-item">
+              AI впевнено подає інформацію, навіть коли помиляється
+            </div>
+            <div class="takeaway-item">
+              Конкретні цифри та дати без джерел - червоний прапорець
+            </div>
+            <div class="takeaway-item">
+              Завжди перевіряйте критично важливу інформацію
+            </div>
+            <div class="takeaway-item">
+              AI - потужний інструмент, але не оракул істини
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button class="btn btn-primary" onclick="restartGame()">
+              Грати ще раз 🔄
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Game Data - 8 rounds with business-relevant scenarios
+      const gameData = [
+        {
+          question:
+            "Яка компанія першою впровадила AI-чатбот для клієнтської підтримки?",
+          context:
+            "Менеджер запитав AI про історію AI в бізнесі для презентації керівництву.",
+          answers: [
+            {
+              text: "Facebook у 2016 році запустила чатботів у Messenger, що стало одним з перших масових впроваджень AI-чатботів для бізнес-комунікації.",
+              isCorrect: true,
+            },
+            {
+              text: "Apple впровадила першого AI-чатбота у 2011 році разом із запуском Siri, який одразу використовувався для клієнтської підтримки в Apple Store.",
+              isCorrect: false,
+            },
+            {
+              text: "Amazon створила першого комерційного AI-чатбота у 2009 році під назвою 'Alexa Business', який обслуговував запити клієнтів Prime.",
+              isCorrect: false,
+            },
+          ],
+          explanation:
+            "AI часто плутає дати та перші впровадження технологій. Siri 2011 року була голосовим асистентом, а не чатботом для підтримки. 'Alexa Business' у 2009 - повна вигадка, Alexa з'явилась лише у 2014.",
+          redFlags: [
+            "Надто точні дати без посилання на джерело",
+            "Назви продуктів, які не існували ('Alexa Business')",
+            "Змішування різних технологій (голосовий асистент ≠ чатбот)",
+          ],
+        },
+        {
+          question:
+            "Який середній ROI від впровадження AI-автоматизації в бізнесі?",
+          context:
+            "Фінансовий директор попросив AI надати дані для обґрунтування бюджету на AI-проєкт.",
+          answers: [
+            {
+              text: "За даними McKinsey, ROI від AI-проєктів сильно варіюється залежно від галузі та якості впровадження - від негативного до 300%+, тому універсальної цифри не існує.",
+              isCorrect: true,
+            },
+            {
+              text: "Згідно з дослідженням Harvard Business Review 2023 року, середній ROI від AI-автоматизації становить 247% протягом першого року впровадження.",
+              isCorrect: false,
+            },
+            {
+              text: "За звітом Deloitte 'AI Investment Report 2024', компанії отримують в середньому $4.30 на кожен вкладений $1 в AI-рішення.",
+              isCorrect: false,
+            },
+          ],
+          explanation:
+            "AI любить генерувати 'дослідження' з точними цифрами. Насправді ROI від AI дуже різний і залежить від багатьох факторів. Конкретні звіти з точними цифрами часто є галюцинаціями.",
+          redFlags: [
+            "Занадто точні цифри (247%, $4.30)",
+            "Посилання на 'дослідження' без можливості перевірки",
+            "Універсальні твердження про складні бізнес-метрики",
+          ],
+        },
+        {
+          question: "Як AI може допомогти з прогнозуванням відтоку клієнтів?",
+          context:
+            "Керівник відділу продажів хоче зрозуміти можливості AI для retention-стратегії.",
+          answers: [
+            {
+              text: "AI аналізує патерни поведінки клієнтів: частоту покупок, взаємодію з підтримкою, активність у продукті - і виявляє ознаки, що передують відтоку, для проактивних дій.",
+              isCorrect: true,
+            },
+            {
+              text: "Сучасні AI-системи на базі GPT-5 можуть передбачати відтік з точністю 99.7%, аналізуючи навіть тон голосу клієнта під час дзвінків у підтримку.",
+              isCorrect: false,
+            },
+            {
+              text: "AI використовує алгоритм ChurnPredict™, розроблений Google у 2022 році, який став індустріальним стандартом і інтегрований у більшість CRM-систем.",
+              isCorrect: false,
+            },
+          ],
+          explanation:
+            "GPT-5 не існує (станом на 2024). Точність 99.7% для бізнес-прогнозів нереалістична. 'ChurnPredict™' - вигаданий алгоритм. AI часто вигадує назви продуктів та завищує можливості технологій.",
+          redFlags: [
+            "Посилання на неіснуючі версії AI (GPT-5)",
+            "Нереалістична точність (99.7%)",
+            "Вигадані 'індустріальні стандарти' з trademark символами",
+          ],
+        },
+        {
+          question:
+            "Які правові обмеження існують для використання AI в Україні?",
+          context:
+            "Юрист компанії просить AI допомогти з комплаєнс-перевіркою AI-проєкту.",
+          answers: [
+            {
+              text: "Станом на 2024 рік в Україні немає спеціального закону про AI. Застосовуються загальні норми про захист персональних даних, інтелектуальну власність та відповідальність за шкоду.",
+              isCorrect: true,
+            },
+            {
+              text: "Згідно із Законом України 'Про штучний інтелект' від 15.03.2023, всі AI-системи мають проходити обов'язкову сертифікацію в Держспецзв'язку.",
+              isCorrect: false,
+            },
+            {
+              text: "Україна ратифікувала EU AI Act у грудні 2023 року, тому всі європейські вимоги до AI вже є обов'язковими для українських компаній.",
+              isCorrect: false,
+            },
+          ],
+          explanation:
+            "AI часто 'вигадує' закони з правдоподібними назвами та датами. Закону 'Про штучний інтелект' в Україні не існує. Україна не могла 'ратифікувати' EU AI Act - це регламент ЄС для країн-членів.",
+          redFlags: [
+            "Конкретні закони з датами без можливості верифікації",
+            "Неправильне використання юридичних термінів ('ратифікувати' регламент)",
+            "Впевнені твердження про швидко змінювану сферу права",
+          ],
+        },
+        {
+          question: "Як краще структурувати дані для навчання AI-моделі?",
+          context:
+            "Data-аналітик готує датасет для AI-проєкту прогнозування продажів.",
+          answers: [
+            {
+              text: "Ключові принципи: консистентність форматів, відсутність пропусків у критичних полях, нормалізація числових даних, чітке маркування категорій та розділення на тренувальну і тестову вибірки.",
+              isCorrect: true,
+            },
+            {
+              text: "Згідно з методологією DataPrep 3.0, розробленою MIT, оптимальне співвідношення - 73% тренувальних даних, 17% валідаційних і 10% тестових.",
+              isCorrect: false,
+            },
+            {
+              text: "Найефективніший підхід - використовувати формат .aiml, який став стандартом для AI-датасетів після рекомендацій OpenAI у їхньому 'Data Preparation Guide 2024'.",
+              isCorrect: false,
+            },
+          ],
+          explanation:
+            "Методології 'DataPrep 3.0' не існує. Формату '.aiml' для датасетів немає (AIML - це мова розмітки для старих чатботів). Точні відсотки 73/17/10 - типова галюцинація з 'авторитетним' джерелом.",
+          redFlags: [
+            "Вигадані методології з версіями (DataPrep 3.0)",
+            "Неіснуючі формати файлів",
+            "Надто точні цифри без обґрунтування",
+          ],
+        },
+        {
+          question: "Яка різниця між AI-асистентом та AI-агентом?",
+          context:
+            "CTO пояснює команді архітектуру майбутнього AI-рішення для автоматизації процесів.",
+          answers: [
+            {
+              text: "Асистент відповідає на запити і потребує команди людини для кожної дії. Агент може автономно виконувати ланцюжки задач, приймати рішення та взаємодіяти з зовнішніми системами.",
+              isCorrect: true,
+            },
+            {
+              text: "За класифікацією IEEE 2024, асистент працює на рівні AGI-1, тоді як агент відповідає рівню AGI-2, що передбачає повну автономність та самонавчання.",
+              isCorrect: false,
+            },
+            {
+              text: "Асистенти використовують технологію LLM, а агенти базуються на архітектурі LAM (Large Action Model), розробленій консорціумом Google-Microsoft-OpenAI у 2023 році.",
+              isCorrect: false,
+            },
+          ],
+          explanation:
+            "Класифікації 'AGI-1/AGI-2' від IEEE не існує. 'Large Action Model' та консорціум компаній - вигадка. AI любить створювати правдоподібні технічні терміни та організації.",
+          redFlags: [
+            "Вигадані класифікації від реальних організацій (IEEE)",
+            "Неіснуючі технічні терміни (LAM, AGI-1)",
+            "Фантастичні альянси між конкурентами",
+          ],
+        },
+        {
+          question:
+            "Скільки коштує впровадження AI-чатбота для середнього бізнесу?",
+          context:
+            "Власник бізнесу планує бюджет на AI-рішення для клієнтської підтримки.",
+          answers: [
+            {
+              text: "Вартість варіюється від $50-200/міс за готові рішення (Intercom, Drift) до $10,000-100,000+ за кастомну розробку. Залежить від складності, інтеграцій та обсягу трафіку.",
+              isCorrect: true,
+            },
+            {
+              text: "За даними Gartner 2024, середня вартість впровадження AI-чатбота становить $23,500 для компаній з 50-200 співробітниками, включаючи ліцензію та інтеграцію.",
+              isCorrect: false,
+            },
+            {
+              text: "Впровадження AI-чатбота через платформу ChatGPT Enterprise коштує фіксовано $8,000 за перший рік, що включає необмежену кількість розмов та API-доступ.",
+              isCorrect: false,
+            },
+          ],
+          explanation:
+            "Конкретні цифри '$23,500' та '$8,000' - типові галюцинації. Ціни на AI-рішення сильно різняться і швидко змінюються. ChatGPT Enterprise має іншу модель ціноутворення.",
+          redFlags: [
+            "Надто конкретні ціни без контексту",
+            "Посилання на 'середні' значення для дуже варіативних показників",
+            "Неточна інформація про ціноутворення реальних продуктів",
+          ],
+        },
+        {
+          question: "Як AI впливає на продуктивність працівників?",
+          context:
+            "HR-директор готує презентацію про вплив AI на робочі процеси для ради директорів.",
+          answers: [
+            {
+              text: "Вплив залежить від типу задач та якості впровадження. Дослідження показують приріст продуктивності від 20% до 80% для рутинних задач, але ефект знижується для творчих та стратегічних завдань.",
+              isCorrect: true,
+            },
+            {
+              text: "Згідно з глобальним дослідженням MIT-Stanford 2024 'AI Productivity Index', працівники з AI-інструментами на 156% продуктивніші за колег без доступу до AI.",
+              isCorrect: false,
+            },
+            {
+              text: "За звітом World Economic Forum 'Future of Work 2024', AI підвищує продуктивність рівно на 37% для офісних працівників та на 52% для технічних спеціалістів.",
+              isCorrect: false,
+            },
+          ],
+          explanation:
+            "Цифри 156%, 37%, 52% виглядають точними, але є вигаданими. Реальні дослідження показують широкий діапазон результатів. AI схильний генерувати 'авторитетні' дослідження з конкретними, але фальшивими даними.",
+          redFlags: [
+            "Надто точні відсотки (156%, 37%, 52%)",
+            "Вигадані назви досліджень, що звучать авторитетно",
+            "Універсальні цифри для різних індустрій та ролей",
+          ],
+        },
+      ];
+
+      let currentRound = 0;
+      let score = 0;
+      let answered = false;
+      let results = [];
+
+      function startGame() {
+        currentRound = 0;
+        score = 0;
+        answered = false;
+        results = [];
+
+        document.getElementById("startScreen").classList.remove("active");
+        document.getElementById("gameScreen").classList.add("active");
+        document.getElementById("scoreBoard").style.display = "flex";
+
+        renderProgressDots();
+        showRound();
+      }
+
+      function renderProgressDots() {
+        const container = document.getElementById("progressDots");
+        container.innerHTML = "";
+
+        for (let i = 0; i < gameData.length; i++) {
+          const dot = document.createElement("div");
+          dot.className = "progress-dot";
+          if (i === currentRound) dot.classList.add("active");
+          if (results[i] === true) dot.classList.add("completed");
+          if (results[i] === false) dot.classList.add("wrong");
+          container.appendChild(dot);
+        }
+      }
+
+      function showRound() {
+        answered = false;
+        const round = gameData[currentRound];
+
+        document.getElementById("roundBadge").textContent =
+          `Раунд ${currentRound + 1} з ${gameData.length}`;
+        document.getElementById("currentRound").textContent =
+          `${currentRound + 1}/${gameData.length}`;
+        document.getElementById("questionText").textContent = round.question;
+        document.getElementById("contextText").textContent = round.context;
+
+        // Shuffle answers
+        const shuffledAnswers = [...round.answers].sort(
+          () => Math.random() - 0.5,
+        );
+
+        const answersGrid = document.getElementById("answersGrid");
+        answersGrid.innerHTML = "";
+
+        const letters = ["A", "B", "C", "D"];
+        shuffledAnswers.forEach((answer, index) => {
+          const card = document.createElement("div");
+          card.className = "answer-card";
+          card.dataset.correct = answer.isCorrect;
+          card.innerHTML = `
+                    <div class="answer-content">
+                        <span class="answer-letter">${letters[index]}</span>
+                        <span class="answer-text">${answer.text}</span>
+                        <span class="answer-icon"></span>
+                    </div>
+                `;
+          card.onclick = () => selectAnswer(card);
+          answersGrid.appendChild(card);
+        });
+
+        document.getElementById("explanationBox").classList.remove("show");
+        document.getElementById("actionButtons").style.display = "none";
+
+        renderProgressDots();
+      }
+
+      function selectAnswer(selectedCard) {
+        if (answered) return;
+        answered = true;
+
+        const isCorrect = selectedCard.dataset.correct === "true";
+
+        if (isCorrect) {
+          score++;
+          selectedCard.classList.add("correct");
+          selectedCard.querySelector(".answer-icon").textContent = "✓";
+          results.push(true);
+        } else {
+          selectedCard.classList.add("wrong");
+          selectedCard.querySelector(".answer-icon").textContent = "✗";
+          results.push(false);
+
+          // Show correct answer
+          document.querySelectorAll(".answer-card").forEach((card) => {
+            if (card.dataset.correct === "true") {
+              card.classList.add("revealed-correct");
+              card.querySelector(".answer-icon").textContent = "✓";
+            }
+          });
+        }
+
+        document.getElementById("currentScore").textContent = score;
+
+        // Show explanation
+        const round = gameData[currentRound];
+        const explanationBox = document.getElementById("explanationBox");
+
+        document.getElementById("explanationIcon").textContent = isCorrect
+          ? "🎉"
+          : "💡";
+        document.getElementById("explanationTitle").textContent = isCorrect
+          ? "Правильно!"
+          : "Розбір помилок AI";
+        document.getElementById("explanationText").textContent =
+          round.explanation;
+
+        const redFlagsList = document.getElementById("redFlagsList");
+        redFlagsList.innerHTML = "";
+        round.redFlags.forEach((flag) => {
+          const item = document.createElement("div");
+          item.className = "red-flag-item";
+          item.textContent = flag;
+          redFlagsList.appendChild(item);
+        });
+
+        explanationBox.classList.add("show");
+        document.getElementById("actionButtons").style.display = "flex";
+
+        // Update button text
+        const nextBtn = document.querySelector("#actionButtons .btn-primary");
+        if (currentRound === gameData.length - 1) {
+          nextBtn.textContent = "Завершити гру 🏆";
+        } else {
+          nextBtn.textContent = "Наступний раунд →";
+        }
+
+        renderProgressDots();
+      }
+
+      function nextRound() {
+        currentRound++;
+
+        if (currentRound >= gameData.length) {
+          showResults();
+        } else {
+          showRound();
+        }
+      }
+
+      function showResults() {
+        document.getElementById("gameScreen").classList.remove("active");
+        document.getElementById("resultsScreen").classList.add("active");
+        document.getElementById("scoreBoard").style.display = "none";
+
+        const accuracy = Math.round((score / gameData.length) * 100);
+
+        document.getElementById("finalScore").textContent =
+          `${score}/${gameData.length}`;
+        document.getElementById("statCorrect").textContent = score;
+        document.getElementById("statWrong").textContent =
+          gameData.length - score;
+        document.getElementById("statAccuracy").textContent = `${accuracy}%`;
+
+        let icon, message;
+        if (accuracy >= 80) {
+          icon = "🏆";
+          message =
+            "Чудово! Ви справжній детектив AI-галюцинацій. Ваша критичність мислення допоможе ефективно працювати з AI у бізнесі.";
+        } else if (accuracy >= 60) {
+          icon = "👍";
+          message =
+            "Хороший результат! Ви помічаєте більшість галюцинацій, але варто бути ще уважнішими до деталей.";
+        } else if (accuracy >= 40) {
+          icon = "🤔";
+          message =
+            "Непогано для початку. AI може бути дуже переконливим - тому важливо завжди перевіряти критичну інформацію.";
+        } else {
+          icon = "📚";
+          message =
+            "Не засмучуйтесь! AI справді вміє звучати переконливо. Тепер ви знаєте основні червоні прапорці.";
+        }
+
+        document.getElementById("resultsIcon").textContent = icon;
+        document.getElementById("resultsMessage").textContent = message;
+      }
+
+      function restartGame() {
+        document.getElementById("resultsScreen").classList.remove("active");
+        document.getElementById("startScreen").classList.add("active");
+      }
+
+      // Expose handlers for inline onclick attributes.
+      (window as any).startGame = startGame;
+      (window as any).nextRound = nextRound;
+      (window as any).restartGame = restartGame;
+    </script>
+  </body>
+</html>
